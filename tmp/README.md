@@ -1,7 +1,7 @@
 # novel-cards
 
 双端兼容（**OpenCode** + **Claude Code**）的小说卡片体系维护 skill。为长篇 /
-中篇 / 短篇虚构作品提供 **33 个 `nc-` 技能**（工程初始化&素材资产 / 叙事卡片建模 /
+中篇 / 短篇虚构作品提供 **34 个 `nc-` 技能**（工程初始化&素材资产 / 叙事卡片建模 /
 剧情结构 / 生成与可视化 / 审计校验 / 归档导出&复盘六组），覆盖 **16+ 类结构化卡片**，
 支持 **HTML 图谱**表达复杂关系、**四层数据分层**（`.md` 业务源头 / `.json` 图森林真值 /
 `.yaml` 配置白名单 / `.html` 展示投影）、**反思卡**沉淀单章复盘、**通胀过滤器**做
@@ -21,7 +21,7 @@
 
 本仓库**不是**任何小说工程本身，而是一个 skill 定义仓库。交付物是：
 
-- `SKILL.md` — skill 入口（触发词、33 技能六组速查表、硬规则摘要、路由规则、三场景流程概览、合规声明）
+- `SKILL.md` — skill 入口（触发词、34 技能六组速查表、硬规则摘要、路由规则、三场景流程概览、合规声明）
 - `references/` — 细则（技能目录、卡片 schema、四层分层、合规链路、agents 引导、闭环工作流、硬规则、布局约定、过滤器）
 - `templates/` — 16+ 类卡的骨架模板 + 关系图谱 HTML 模板 + 双语 agents/quickstart/skill-reference 模板
 - `install.sh` — 一键安装到 OpenCode / Claude Code；`--project` 生成使用方工程 v1.0 完整目录骨架
@@ -169,9 +169,9 @@ novel-cards/
   LICENSE                 # AGPL-3.0（不可修改）
   install.sh              # 一键安装 / 项目初始化
   references/
-    oo-model.md           # 面向对象透镜：NcObject 基类 + 8 子类 + StoryWorld 容器 + 33 技能→方法映射
+    oo-model.md           # 面向对象透镜：NcObject 基类 + 8 子类 + StoryWorld 容器 + 34 技能→方法映射
     event-inference.md    # 事件驱动连锁推演：dispatch_event → enter/perceive/act/fire → ChangePlan → patch → render
-    skill-catalog.md      # 33 技能六组分类、双语别名映射、auto_invokable 标记、入参/产物
+    skill-catalog.md      # 34 技能六组分类、双语别名映射、auto_invokable 标记、入参/产物
     card-schema.md        # 全类型 frontmatter 字段定义与最小示例（含 character_tendency/tend-）
     data-layering.md      # 四层铁律、card-graph.json 图森林 schema、registry/index 清单
     compliance.md         # robots.txt 校验链路、四套中英文案、版权提醒、工具定位声明
@@ -207,11 +207,11 @@ novel-cards/
     agents-en.md          # agents.md 英文模板
     quickstart-zh.md      # quickstart.md 中文模板（新手主线最简流程）
     quickstart-en.md      # quickstart.md 英文模板
-    skill-reference-zh.md # skill-reference.md 中文模板（33 技能全量备查总表）
+    skill-reference-zh.md # skill-reference.md 中文模板（34 技能全量备查总表）
     skill-reference-en.md # skill-reference.md 英文模板
 ```
 
-## 33 技能速览（六组）
+## 34 技能速览（六组）
 
 按功能分六组。所有技能支持中文与英文双向别名调用，新手优先中文。面向作者呈现的是
 **用户可主动调用**的六组分类；`auto_invokable` 内部标记对普通作者隐藏，仅在
@@ -273,6 +273,7 @@ novel-cards/
 | `nc-校阅` | `nc-review` | 叙事审计：设定/pose 约束/动线/伏笔/动机/OOC + 动向逻辑冲突（含原型边界漂移检查④；内置 nc-节奏） |
 | `nc-节奏` | `nc-rhythm` | 章节桥段疏密、爆点密度、留白校验，战略爆点自动豁免〔auto_invokable〕 |
 | `nc-守卫` | `nc-safetyguard` | 隐私 + 合规内容扫描，区分【渲染加害红线】/【揭露批判疑点】 |
+| `nc-清洗-核验` | `nc-clean-audit` | 清洗后置物料完整性审计（subagent 4 角色交叉复核：分片 / 元数据 / 目录路由 / 内容边界）；`--strict` 深度模式；只读仅产出 audit-report.md，FAIL 阻断 index.yaml 登记 |
 
 ### F. 归档导出 & 复盘组
 
@@ -284,7 +285,7 @@ novel-cards/
 
 > **分析模式专用**：`nc-对标`(nc-refwork) 是 v1.0 主体保留的外部作品拆解学习技能
 > （独立 `tree_id` 隔离），服务于「拆解现成外部作品」流程，不计入面向用户的六组
-> 33 技能分类，在分析模式下按需手动触发。
+> 34 技能分类，在分析模式下按需手动触发。
 
 完整双语别名映射 JSON、每技能入参/产物见 `references/skill-catalog.md`。
 
@@ -477,7 +478,7 @@ Novel-Cards 仅提供轻量化单点内容摘录辅助。工具会主动遵从�
 9. **闭环反哺**：反思卡正文必须含 `stuck` / `shone` / `why` / `insights` / `action_items` 五段；`action_items` 是唯一把新认知写回卡片的入口。
 10. **过滤器 gate**：新素材经 `nc-素材` 入库前自动过三问；Q3（独家洞察）是否决项。
 11. **四层数据分层铁律**：`.md` 业务源头 / `.json` 图森林真值 / `.yaml` 配置白名单 / `.html` 展示投影；html MUST 由 json 重生成。
-12. **审计类技能只读**：`nc-校阅` / `nc-节奏` / `nc-守卫` 只出意见，绝不自动改稿。
+12. **审计类技能只读**：`nc-校阅` / `nc-节奏` / `nc-守卫` / `nc-清洗-核验` 只出意见，绝不自动改稿；`nc-清洗-核验` 为清洗后置物料完整性审计，FAIL 时阻断 index.yaml 登记。
 13. **五感公理**：感知动线根 MUST 落在原生五感之一，玄幻衍生感知建模为子标签变体。
 14. **道具黑盒三层**：item 卡支持物理/感知/抽象非感知层，默认黑盒模式自动拆解。
 15. **pose 插槽三级优先级**：P1 桥段覆写 > P2 快照自动填充 > P3 默认兜底；冲突进意见书。
@@ -490,14 +491,14 @@ Novel-Cards 仅提供轻量化单点内容摘录辅助。工具会主动遵从�
 22. **更名先预览后替换**：`nc-更名` 全局标识符替换必须先出【替换预览清单】经作者确认才批量写入，且不动 `res/` 原始素材与口语称呼。
 23. **动向变动绑定桥段**：`character_tendency` 的 `history[]` 每条 MUST 绑定一个已存在的桥段卡（`trigger_plot` 引用真实 `pp-*`），禁止无推手凭空变性格。
 24. **auto_invokable 仅三项**：只有 `nc-量化` / `nc-图谱` / `nc-节奏` 为 true，其余技能一律 `user_trigger_only`，不对普通作者暴露该属性。
-25. **文档三分拆**：使用方工程引导文档拆为 `agents.md`（Agent 行为契约）/ `quickstart.md`（新手主线）/ `skill-reference.md`（33 技能全量备查），中英双语模板节结构一一对应。
-26. **六组分类一致性**：SKILL.md 速查表 / README 技能表 / `references/skill-catalog.md` / `USAGE.md` 四处列出的 33 技能集合与六组分组完全相同。
+25. **文档三分拆**：使用方工程引导文档拆为 `agents.md`（Agent 行为契约）/ `quickstart.md`（新手主线）/ `skill-reference.md`（34 技能全量备查），中英双语模板节结构一一对应。
+26. **六组分类一致性**：SKILL.md 速查表 / README 技能表 / `references/skill-catalog.md` / `USAGE.md` 四处列出的 34 技能集合与六组分组完全相同。
 
 完整规则见 `references/hard-rules.md`。
 
 ## 触发场景
 
-### 统一前缀触发（推荐，33 个，均支持英文别名）
+### 统一前缀触发（推荐，34 个，均支持英文别名）
 
 按六组分类：
 
@@ -505,7 +506,7 @@ Novel-Cards 仅提供轻量化单点内容摘录辅助。工具会主动遵从�
 - **B. 叙事卡片建模**：`nc-角色` / `nc-姿态` / `nc-道具` / `nc-场景` / `nc-感官标记` / `nc-动向`
 - **C. 剧情结构**：`nc-桥段` / `nc-伏笔` / `nc-快照` / `nc-势力` / `nc-暗线` / `nc-积木` / `nc-研判` / `nc-编排` / `nc-谱系新增` / `nc-谱系修改` / `nc-谱系移除` / `nc-谱系查询`
 - **D. 生成与可视化**：`nc-量化` / `nc-图谱` / `nc-成稿` / `nc-词频`
-- **E. 审计校验**：`nc-校阅` / `nc-节奏` / `nc-守卫`
+- **E. 审计校验**：`nc-校阅` / `nc-节奏` / `nc-守卫` / `nc-清洗-核验`
 - **F. 归档导出 & 复盘**：`nc-定稿` / `nc-导出` / `nc-复盘`
 
 英文别名示例：`nc-role` / `nc-tendency` / `nc-analyze` / `nc-compose` / `nc-rename` /

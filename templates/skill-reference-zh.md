@@ -8,7 +8,7 @@
 > `false` = 仅作者主动触发，不会被系统后台自动拉起。本表是唯一对普通作者可见
 > `auto_invokable` 属性的文档；底层配置见 `config/skills.yaml`。
 
-## 六组技能全量总表（33 技能）
+## 六组技能全量总表（34 技能）
 
 ### A. 工程初始化 & 素材资产组
 
@@ -65,17 +65,18 @@
 | 29 | `nc-校阅` | `nc-review` | 叙事审计：设定/pose/动线/伏笔/动机/OOC + 动向逻辑冲突（含原型边界漂移检查④；内置 nc-节奏；支持 `--uid` 限定单卷/章并读 follow 前置卷设定） | false |
 | 30 | `nc-节奏` | `nc-rhythm` | 章节桥段疏密/爆点密度/留白校验，战略爆点自动豁免 | true |
 | 31 | `nc-守卫` | `nc-safetyguard` | 隐私 + 合规内容扫描，区分【渲染加害红线】/【揭露批判疑点】 | false |
+| 34 | `nc-清洗-核验` | `nc-clean-audit` | 清洗后置物料完整性审计（subagent 4 角色交叉复核：分片 / 元数据 / 目录路由 / 内容边界）；`--strict` 深度模式；只读仅产出 audit-report.md，FAIL 阻断 index.yaml 登记 | false |
 
 ### F. 归档导出 & 复盘组
 
 | # | 中文 | 英文别名 | 简要职责 | auto_invokable |
 |---|---|---|---|---|
-| 32 | `nc-定稿` | `nc-finalize` | 生成工程快照归档、打锁定标记 | false |
-| 33 | `nc-导出` | `nc-export` | Pandoc 跨平台导出 PDF / Word | false |
-| 34 | `nc-复盘` | `nc-retrospect` | 沉淀经验、洞察，回流素材库，开启新一轮构思 | false |
+| 35 | `nc-定稿` | `nc-finalize` | 生成工程快照归档、打锁定标记 | false |
+| 36 | `nc-导出` | `nc-export` | Pandoc 跨平台导出 PDF / Word | false |
+| 37 | `nc-复盘` | `nc-retrospect` | 沉淀经验、洞察，回流素材库，开启新一轮构思 | false |
 
 > 注：`nc-对标`(nc-refwork) 是 v1.0 主体保留的**分析模式专用技能**（外部作品拆解学习，
-> 独立 `tree_id` 隔离），服务于「拆解现成外部作品」流程，不计入面向用户的六组 33 技能分类，
+> 独立 `tree_id` 隔离），服务于「拆解现成外部作品」流程，不计入面向用户的六组 34 技能分类，
 > 在分析模式下按需手动触发。
 
 ## 每技能入参 / 产物备查
@@ -113,6 +114,7 @@
 | `nc-校阅` | 章节/范围；校验深度由 `config/project.yaml` 的 `world_base_profile`（simple/deep，缺省隐式 simple）+ 单卡 `profile_override` 局部覆写决定 | `reflections/review-*.md` + `.json`（只出意见） |
 | `nc-节奏` | 章节区间 | 节奏评估报告 + `reflections/rhythm-rt-*.json` |
 | `nc-守卫` | （无，整体扫描） | `reflections/safety-check/sg-*.md` + `.json`（只告警） |
+| `nc-清洗-核验` | `--scope global/project` / `--file <path>` / `--path <dir>` / `--last-clean` + `--strict` / `--fix-suggest` / `--unc-only` / `--silent` | `history/audit/audit-report.md`（六段结构：基础信息含批次 ID / ✅通过 / ⚠️告警 / ❌错误 / 修复建议 / PASS-WARN-FAIL 结论），只读不改文件 |
 | `nc-定稿` | （无，整体操作） | `history/` 快照 + CHANGELOG 追加 + latest.md 更新 |
 | `nc-导出` | 目标格式（pdf/docx） | `export/` 中间产物 + `release/` 成品 |
 | `nc-复盘` | 章节 id | `reflections/rf-*.md`（五段结构） |

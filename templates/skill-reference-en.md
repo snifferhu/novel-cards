@@ -12,7 +12,7 @@
 > `auto_invokable` attribute is visible to ordinary authors; the underlying config lives
 > in `config/skills.yaml`.
 
-## Six-Group Full Skill Table (29 skills)
+## Six-Group Full Skill Table (34 skills)
 
 ### A. Project Init & Material Assets
 
@@ -69,18 +69,19 @@
 | 29 | `nc-校阅` | `nc-review` | Narrative audit: setting/pose/tracks/foreshadow/motive/OOC + tendency-logic conflicts (incl. prototype boundary-drift check ④; embeds nc-节奏; supports `--uid` to scope a single volume/chapter and read its follow predecessor settings) | false |
 | 30 | `nc-节奏` | `nc-rhythm` | Chapter plot density / burst density / white-space check; strategic bursts auto-exempted | true |
 | 31 | `nc-守卫` | `nc-safetyguard` | Privacy + compliance content scan, distinguishes [harm-rendering red line] / [exposure-critique doubt] | false |
+| 34 | `nc-清洗-核验` | `nc-clean-audit` | Post-clean material-integrity audit (4 subagent roles cross-check shards / metadata / directory routing / content boundaries); `--strict` deep mode; read-only, produces only audit-report.md, FAIL blocks index.yaml registration | false |
 
 ### F. Archival, Export & Retrospect
 
 | # | Chinese | English alias | Responsibility | auto_invokable |
 |---|---|---|---|---|
-| 32 | `nc-定稿` | `nc-finalize` | Generate project snapshot archival, apply lock marker | false |
-| 33 | `nc-导出` | `nc-export` | Pandoc cross-platform PDF / Word export | false |
-| 34 | `nc-复盘` | `nc-retrospect` | Distill lessons and insights, feed back into material pool, start next round | false |
+| 35 | `nc-定稿` | `nc-finalize` | Generate project snapshot archival, apply lock marker | false |
+| 36 | `nc-导出` | `nc-export` | Pandoc cross-platform PDF / Word export | false |
+| 37 | `nc-复盘` | `nc-retrospect` | Distill lessons and insights, feed back into material pool, start next round | false |
 
 > Note: `nc-对标`(nc-refwork) is an **analysis-mode-only skill** retained from the v1.0
 > body (external-work deconstruction study, isolated `tree_id`), serving the "deconstruct
-> an existing external work" flow. It is not counted in the user-facing six-group 33-skill
+> an existing external work" flow. It is not counted in the user-facing six-group 34-skill
 > taxonomy and is triggered manually on demand in analysis mode.
 
 ## Per-Skill Input / Output Reference
@@ -118,6 +119,7 @@
 | `nc-校阅` | chapter/range; validation depth driven by `world_base_profile` (simple/deep, omitted = implicit simple) in `config/project.yaml` + per-card `profile_override` local override | `reflections/review-*.md` + `.json` (advice only) |
 | `nc-节奏` | chapter range | rhythm assessment report + `reflections/rhythm-rt-*.json` |
 | `nc-守卫` | (none, full scan) | `reflections/safety-check/sg-*.md` + `.json` (warnings only) |
+| `nc-清洗-核验` | `--scope global/project` / `--file <path>` / `--path <dir>` / `--last-clean` + `--strict` / `--fix-suggest` / `--unc-only` / `--silent` | `history/audit/audit-report.md` (six-section: base info incl. batch id / ✅ pass / ⚠️ warning / ❌ error / fix suggestions / PASS-WARN-FAIL verdict), read-only, no files modified |
 | `nc-定稿` | (none, whole-project op) | `history/` snapshot + CHANGELOG append + latest.md update |
 | `nc-导出` | target format (pdf/docx) | `export/` intermediate + `release/` final |
 | `nc-复盘` | chapter id | `reflections/rf-*.md` (five-section structure) |

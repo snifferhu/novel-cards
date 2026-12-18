@@ -40,8 +40,11 @@ produce proposals, which the author confirms before persisting.
    automatically replace the main storyline.
 5. Once changes are finalized, an automatic snapshot goes to `history/`, changes are appended to
    `CHANGELOG.md`, and the breakpoint is updated in `latest.md`.
-6. Audit skills (nc-review / nc-rhythm / nc-safetyguard) only emit opinions; they never auto-edit
-   manuscripts.
+ 6. Audit skills (nc-review / nc-rhythm / nc-safetyguard / nc-clean-audit) only emit opinions;
+    they never auto-edit manuscripts. `nc-clean-audit` is the post-clean material-integrity audit
+    (4 subagent roles cross-checking shards / metadata / directory routing / content boundaries);
+    it only produces audit-report.md plus fix suggestions, and a FAIL verdict blocks index.yaml
+    registration.
 7. Dual-mode profile switch: simple blocks only L1 hard errors, deep runs full-chain strict
    validation; a single card's `profile_override` can locally override the global value
    without polluting other cards' context.
@@ -162,6 +165,6 @@ do not appear in this table). Authors only see the **user-triggerable** six-grou
 > **Flow-wizard mode**: the Agent recommends only "the 1–3 most relevant next-step skills" for the
 > current pipeline stage, never dumping all 33 skills at once; the author may declare a
 > "commonly-used skill set for this project" here to converge further.
-> The complete 33-skill catalog, bilingual aliases and the auto_invokable column live in
+> The complete 34-skill catalog, bilingual aliases and the auto_invokable column live in
 > `skill-reference.md`; the newcomer mainline is in `quickstart.md`; the short/mid/long grading
 > matrix is in the skill repo's `references/loop.md`.

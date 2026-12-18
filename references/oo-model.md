@@ -190,7 +190,7 @@ frontmatter；它们要么已被现有专属字段承载（如 `actor.name`、`c
 | `deliberate()` | `nc-研判`(nc-analyze) | 单点创作推演，出方案 A/B/C（只出建议报告，绝不改卡） |
 | `export()` | `nc-导出`(nc-export) / `nc-成稿`(nc-draft) 的 render 阶段 | 按 timeline 顺序调各对象 `render()` 序列化正文 / 跨平台导出 PDF/Word |
 
-## 4. 技能 → 方法完整映射表（33 技能 + 分析模式）
+## 4. 技能 → 方法完整映射表（34 技能 + 分析模式）
 
 每个 `nc-` 技能都能表述为 `StoryWorld` 或某个子类的成员方法。**技能集合、六组分类、
 `auto_invokable` 标记逐字不变**，本表仅换 OO 视角表述。`auto_invokable=true` 仅
@@ -231,9 +231,9 @@ frontmatter；它们要么已被现有专属字段承载（如 `actor.name`、`c
 | 31 | `nc-守卫` / nc-safetyguard | E | false | `StoryWorld.safety_guard.scan()`（只告警不改文） |
 | 32 | `nc-定稿` / nc-finalize | F | false | `NcObject.snapshot()` 批量 + 工程锁定标记 |
 | 33 | `nc-导出` / nc-export | F | false | `StoryWorld.export()` 的序列化落盘（PDF/Word） |
-| — | `nc-对标` / nc-refwork（分析模式专用，不计入六组 33） | analysis | false | `refwork`(`rw-`) 对象维护（独立 `tree_id` 隔离） |
+| — | `nc-对标` / nc-refwork（分析模式专用，不计入六组 34） | analysis | false | `refwork`(`rw-`) 对象维护（独立 `tree_id` 隔离） |
 
-> **映射完整性**：33 个六组技能 + 1 个分析模式技能，每行有且仅有一个主归属方法
+> **映射完整性**：34 个六组技能 + 1 个分析模式技能，每行有且仅有一个主归属方法
 > （允许「子类方法 + 容器方法」组合，如 `nc-校阅`→`NcObject.validate()`+`StoryWorld.audit()`）。
 > 本表与 `references/skill-catalog.md` 六组分类、双语别名 JSON、`auto_invokable` 取值零差异。
 

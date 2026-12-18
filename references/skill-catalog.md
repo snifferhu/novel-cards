@@ -1,19 +1,19 @@
 # 技能清单（skill-catalog.md）
 
-novel-cards v1.0 提供 **33 个 `nc-` 技能**。面向用户按**六组分类**呈现（降低记忆
+novel-cards v1.0 提供 **34 个 `nc-` 技能**。面向用户按**六组分类**呈现（降低记忆
 负担），每个技能另带 `auto_invokable` / `user_trigger_only` 内外调用属性标记。所有
 技能支持中文与英文双向别名调用，新手优先中文；输入任一别名时内部自动映射，返回
 提示仍以中文为主、英文名括号附带。
 
-> **呈现收敛原则**：技能数量虽达 33 个，但日常使用**不必一次全部触发**。AI 应按
-> 当前所处流水线阶段只推荐「下一步最相关的 1–3 个技能」，不一次性倾倒全部 33 个。
+> **呈现收敛原则**：技能数量虽达 34 个，但日常使用**不必一次全部触发**。AI 应按
+> 当前所处流水线阶段只推荐「下一步最相关的 1–3 个技能」，不一次性倾倒全部 34 个。
 > 作者也可在 `agents.md` 里声明「本项目常用技能集」做进一步收敛。详见
 > `references/loop.md` 的三场景分级矩阵。
 
 ## 1. 六组用户可见分类总览
 
 > 注：原「主流程 / 素材辅助 / 校验审计 / 导出归档」四组为**内部流水线视角**；
-> 六组为**用户可见分类**。两者是同一 33 技能的不同切面，本文档同时给出映射，
+> 六组为**用户可见分类**。两者是同一 34 技能的不同切面，本文档同时给出映射，
 > 避免双轨漂移。
 
 ### A. 工程初始化 & 素材资产组
@@ -60,7 +60,7 @@ novel-cards v1.0 提供 **33 个 `nc-` 技能**。面向用户按**六组分类*
 
 > 注：`nc-对标`(nc-refwork) 是 v1.0 主体保留的**分析模式专用技能**（外部作品拆解
 > 学习，独立 `tree_id` 隔离），服务于「拆解现成外部作品」流程，**不计入**面向用户的
-> 六组 33 技能分类（该流程在分析模式下按需手动触发）。它仍出现在下方双语别名映射
+> 六组 34 技能分类（该流程在分析模式下按需手动触发）。它仍出现在下方双语别名映射
 > JSON 中，保证触发解析完整。
 
 ### D. 生成与可视化组
@@ -79,6 +79,7 @@ novel-cards v1.0 提供 **33 个 `nc-` 技能**。面向用户按**六组分类*
 | 29 | `nc-校阅` | `nc-review` | 叙事审计：设定、pose 约束、动线、伏笔、动机、OOC 一致性 + character_tendency 动向逻辑冲突检查（含原型边界漂移建议级检查④）；支持 `--uid` 限定单卷/单章并读 follow 前置卷设定做跨卷一致性校验；内置调用 nc-节奏 输出作为节奏模块 | false | `NcObject.validate()` + `StoryWorld.audit()` | 只出意见不改稿 |
 | 30 | `nc-节奏` | `nc-rhythm` | 章节桥段疏密、爆点密度、留白校验，战略爆点自动豁免 | true | `Rhythm.validate()`（nc-校阅 内置模块） | 可被 nc-校阅 内部自动唤起 |
 | 31 | `nc-守卫` | `nc-safetyguard` | 隐私 + 合规内容扫描，区分【渲染加害红线】/【揭露批判疑点】 | false | `StoryWorld.safety_guard.scan()` | 低频，分发前使用，默认隐藏 |
+| 34 | `nc-清洗-核验` | `nc-clean-audit` | 清洗后置物料完整性审计（subagent 4 角色交叉复核）：分片 / 元数据 / 目录路由 / 内容边界；`--strict` 深度模式；只读，仅产出 audit-report.md，不改文件；FAIL 阻断 index.yaml 登记 | false | `StoryWorld.audit()` 的 clean 投影 | nc-clean 配套后置质检，user_trigger_only |
 
 ### F. 归档导出 & 复盘组
 
@@ -103,7 +104,8 @@ novel-cards v1.0 提供 **33 个 `nc-` 技能**。面向用户按**六组分类*
 {
   "nc-初始化": "nc-init",         "nc-init": "nc-初始化",
   "nc-素材": "nc-material",       "nc-material": "nc-素材",
-  "nc-清洗": "nc-clean",          "nc-clean": "nc-清洗",
+   "nc-清洗": "nc-clean",          "nc-clean": "nc-清洗",
+   "nc-清洗-核验": "nc-clean-audit","nc-clean-audit": "nc-清洗-核验",
   "nc-检索": "nc-query",          "nc-query": "nc-检索",
   "nc-注册": "nc-reg",            "nc-reg": "nc-注册",
   "nc-更名": "nc-rename",         "nc-rename": "nc-更名",
@@ -165,7 +167,8 @@ novel-cards v1.0 提供 **33 个 `nc-` 技能**。面向用户按**六组分类*
 |---|---|---|
 | `nc-初始化` | `--lang zh/en`、`--mode short/mid/long`；`--new-work`（既有工程内追加一本书） | 新工程：工程骨架目录 + `agents.md`/`quickstart.md`/`skill-reference.md` 三份引导文档 + `config/project.yaml` + `config/skills.yaml` + build 脚本；`--new-work`：`works/<work-id>/` 子空间骨架 + `works[]` 条目追加 + `active_work` 指针更新。**存量工程**：接管前先扫描工作空间，产出迁移规划表（源路径 / 建议目标目录 / 建议 type·id 前缀 / 处置动作四列，处置动作 ∈ 直接归位 / 需转写为现行标准 / 封存 res/inbox 待清洗 / 忽略）交作者确认；无法机械转写的历史素材标「封存 res/inbox 待清洗」并附清洗提醒（指向 `nc-清洗`/`nc-素材`）；多本工程按 `works/<id>/` 子空间分别出带归属标签的规划表，单本工程为单张无标签表；skill 仅在归位后接管，绝不自动移动/改写存量文件 |
 | `nc-素材` | 本地文件路径 / 纯文本 / 网页 URL | `res/inbox/` 封存记录 + `cards/corpus/co-*.md` 语料卡；入库前过通胀过滤器 gate |
-| `nc-清洗` | 目标素材 id | 独立干净副本（`res/` 下派生文件），原始素材不动 |
+| `nc-清洗` | 目标素材 id；可选 `--auto-audit`（清洗完成自动拉起 `nc-clean-audit`，FAIL 则跳过 index.yaml 登记并提示作者） | 独立干净副本（`res/` 下派生文件），原始素材不动 |
+| `nc-清洗-核验` | `--scope global/project` / `--file <path>` / `--path <dir>` / `--last-clean` + `--strict` / `--fix-suggest` / `--unc-only` / `--silent` | `history/audit/audit-report.md`（六段结构：基础信息含批次 ID / ✅通过 / ⚠️告警 / ❌错误 / 修复建议 / PASS-WARN-FAIL 结论），只读不改文件 |
 | `nc-检索` | 关键词 + 类型/标签/来源/状态筛选（支持 `type:character_tendency`、`role:ac-*`）；`--all-works`（跨书）/ `--work <id>`（限单书）/ 作品总览查询 | 候选资产池（对话输出，不落盘；跨书结果带 work-id 归属标签）+ 作品总览清单 |
 | `nc-注册` | 自定义类型名 / track 标签名 / 动向人格基线原型 key（含 label、boundary_hints）/ 笔名（key + display_name + note） | `registry/` 白名单追加条目（含 `pen-names.yaml` 笔名条目） |
 | `nc-更名` | 旧标识符 → 新标识符（书名或全局代号） | 【替换预览清单】→ 确认后批量写入 cards/ 各层 + history 快照 + CHANGELOG 追加 + latest.md 更新（不动 res/ 与正文口语称呼） |
@@ -219,6 +222,12 @@ novel-cards v1.0 提供 **33 个 `nc-` 技能**。面向用户按**六组分类*
 - **动向依附角色**：`nc-动向`(nc-tendency) 刻画角色性格/心智倾向的带触发事件连续
   滑动标尺，每次变动 MUST 绑定一个具体桥段事件（`trigger_plot` 引用 `pp-*`）作为
   推手，MUST NOT 替代角色基础卡（基线初始状态仍存于 `actor` 卡）。
-- **审计类技能铁律**：`nc-校阅` / `nc-节奏` / `nc-守卫` MUST 只输出意见，
-  绝不自动修改、删除任何文稿或卡片内容；所有发现以「建议」形式呈现，
+- **清洗核验与校阅分工**：`nc-清洗-核验`(nc-clean-audit) 是「清洗流水线的物料完整性
+  审计」——管分片 / 目录路由 / 元数据 / 索引一致性（素材有没有丢、放对地方没有），
+  属「物料质检」；`nc-校阅`(nc-review) 是「成品文稿 / 章节 / 角色卡片的叙事 / 逻辑深度
+  校阅」，属「成品内容质检」。二者对象不同、阶段不同：clean-audit 在 nc-clean 之后、
+  入库之前跑，review 在成稿之后跑。clean-audit MUST NOT 做降噪 / 拆分 / 改写，
+  兼容全部素材类型（nov/ref/int/log/rdr/ser/unc）。
+- **审计类技能铁律**：`nc-校阅` / `nc-节奏` / `nc-守卫` / `nc-清洗-核验` MUST 只输出
+  意见，绝不自动修改、删除任何文稿或卡片内容；所有发现以「建议」形式呈现，
   由作者自行决定是否采纳并手动修改。详见 `references/hard-rules.md`。

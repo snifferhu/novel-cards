@@ -2,7 +2,7 @@
 name: novel-cards
 description: >-
   维护小说卡片体系，走提案制与用户共创。为长篇 / 中篇 / 短篇虚构作品提供
-  33 个 nc- 技能（工程初始化&素材资产 / 叙事卡片建模 / 剧情结构 / 生成与可视化 /
+  34 个 nc- 技能（工程初始化&素材资产 / 叙事卡片建模 / 剧情结构 / 生成与可视化 /
   审计校验 / 归档导出&复盘六组），覆盖 actor（角色）、桥段、道具（黑盒三层）、
   场景、伏笔、动线（积木驱动）、势力、快照（时间锚点状态切片）、暗线、积木模块、
   词频张力、语料、量化指标、姿态库、感官标记、角色动向（性格/心智倾向滑动标尺）、
@@ -14,16 +14,17 @@ description: >-
   `nc-动向` / `nc-桥段` / `nc-伏笔` / `nc-快照` / `nc-势力` / `nc-暗线` /
   `nc-积木` / `nc-研判` / `nc-编排` / `nc-谱系新增` / `nc-谱系修改` /
   `nc-谱系移除` / `nc-谱系查询` / `nc-量化` / `nc-图谱` / `nc-成稿` /
-  `nc-词频` / `nc-校阅` / `nc-节奏` / `nc-守卫` / `nc-定稿` / `nc-导出` /
-  `nc-复盘` 时触发（均支持英文别名，如 nc-role / nc-tendency / nc-analyze /
-  nc-compose / nc-rename / nc-wordfreq / nc-lineage-add / nc-lineage-edit /
-  nc-lineage-del / nc-lineage-query）。
+   `nc-词频` / `nc-校阅` / `nc-节奏` / `nc-守卫` / `nc-清洗-核验` / `nc-定稿` /
+   `nc-导出` / `nc-复盘` 时触发（均支持英文别名，如 nc-role / nc-tendency /
+   nc-analyze / nc-compose / nc-rename / nc-wordfreq / nc-clean-audit /
+   nc-lineage-add / nc-lineage-edit / nc-lineage-del / nc-lineage-query）。
   无前缀的自然语言触发词：「维护小说卡片体系」「走提案制」「新增/更新角色卡」
   「整理伏笔卡」「梳理动线」「状态快照」「暗线卡」「生成关系图谱」「复盘这一章」
   「过滤一下这个素材」「这个角色再突破底线怎么安排」（单点推演→nc-研判）
   「这批素材用上，老情节换掉」（批量迭代→nc-编排）「改书名/全局代号重命名」
   （→nc-更名）「给这本书建个卷/章节谱系」「把这篇已有文稿挂进谱系」
-  「查一下整本书的谱系树/卷册从属/配套宣发稿」（→nc-谱系*）等。
+   「查一下整本书的谱系树/卷册从属/配套宣发稿」（→nc-谱系*）
+   「清洗完帮我核验一下这批素材收集全没/有没有放错地方」（→nc-清洗-核验）等。
   所有回写一律输出 Markdown 完整草案，用户确认后由用户落盘；AI 不直接写卡。
 license: AGPL-3.0
 ---
@@ -71,8 +72,8 @@ frontmatter 结构化维护 15+ 类创作卡，通过提案制协作保持卡与
   与「练习稿」，防止同质化素材污染素材库。
 
 **不做的事**：不写正文、不替代大纲、不生成情节。skill 只维护卡片、图谱、反思卡
-本身；过滤器只输出提案，不替用户做最终决策；审计类技能（nc-校阅/nc-节奏/nc-守卫）
-只出意见，绝不自动改稿。
+本身；过滤器只输出提案，不替用户做最终决策；审计类技能（nc-校阅/nc-节奏/nc-守卫/
+nc-清洗-核验）只出意见，绝不自动改稿。
 
 ---
 
@@ -133,7 +134,7 @@ skill 读写均以**使用方工程根**为基准，走相对路径。骨架由 
 
  ---
 
-  ## 3. 33 技能速查总表（六组）
+  ## 3. 34 技能速查总表（六组）
 
 按功能分六组。所有技能支持中文与英文双向别名调用，新手优先中文；输入任一别名
 内部自动映射，返回提示仍以中文为主、英文名括号附带。面向作者呈现的是**用户可主动
@@ -196,6 +197,7 @@ skill 读写均以**使用方工程根**为基准，走相对路径。骨架由 
 | `nc-校阅` | `nc-review` | 叙事审计：设定/pose 约束/动线/伏笔/动机/OOC + 动向逻辑冲突（含原型边界漂移检查④；内置 nc-节奏） |
 | `nc-节奏` | `nc-rhythm` | 章节桥段疏密、爆点密度、留白校验，战略爆点自动豁免〔auto_invokable〕 |
 | `nc-守卫` | `nc-safetyguard` | 隐私 + 合规内容扫描，区分【渲染加害红线】/【揭露批判疑点】 |
+| `nc-清洗-核验` | `nc-clean-audit` | 清洗后置物料完整性审计（subagent 4 角色交叉复核：分片 / 元数据 / 目录路由 / 内容边界）；`--strict` 深度模式；只读仅产出 audit-report.md，FAIL 阻断 index.yaml 登记 |
 
 ### 3.F 归档导出 & 复盘组
 
@@ -207,7 +209,7 @@ skill 读写均以**使用方工程根**为基准，走相对路径。骨架由 
 
 > **分析模式专用**：`nc-对标`(nc-refwork) 是 v1.0 主体保留的外部作品拆解学习技能
 > （独立 `tree_id` 隔离），服务于「拆解现成外部作品」流程，不计入面向用户的六组
-> 33 技能分类，在分析模式下按需手动触发。
+> 34 技能分类，在分析模式下按需手动触发。
 
 完整双语别名映射 JSON、每技能入参/产物见
 `references/skill-catalog.md`。
@@ -230,7 +232,7 @@ skill 读写均以**使用方工程根**为基准，走相对路径。骨架由 
    保留手动 `nc-过滤` 复检。
 9. **四层数据分层铁律**：`.md` 业务源头 / `.json` 图森林真值 / `.yaml` 配置白名单 /
    `.html` 展示投影；html MUST 由 `index/card-graph.json` 重生成，不存业务逻辑。
-10. **审计类技能只读**：`nc-校阅` / `nc-节奏` / `nc-守卫` 只出意见，绝不自动改稿。
+10. **审计类技能只读**：`nc-校阅` / `nc-节奏` / `nc-守卫` / `nc-清洗-核验` 只出意见，绝不自动改稿；`nc-清洗-核验` 为清洗后置物料完整性审计（subagent 4 角色交叉复核），FAIL 时阻断 index.yaml 登记。
 11. **五感公理**：感知动线根 MUST 落在原生五感之一，玄幻衍生感知建模为子标签变体。
 12. **道具黑盒三层**：item 卡支持物理/感知/抽象非感知层，默认黑盒模式自动拆解。
 13. **pose 插槽三级优先级**：P1 桥段覆写 > P2 快照自动填充 > P3 默认兜底；冲突进意见书。
@@ -284,6 +286,7 @@ skill 读写均以**使用方工程根**为基准，走相对路径。骨架由 
 | `nc-图谱` | `references/data-layering.md`（card-graph.json schema） | `templates/relation-graph.html` |
 | `nc-成稿` | `references/loop.md`（写稿分支 + --length 档位） | — |
 | `nc-词频` | `references/card-schema.md`（lexstat 强约束） | `templates/lexstats.md` |
+| `nc-清洗-核验` | `references/skill-catalog.md`（clean-audit 契约：4 subagent 角色 / 5 作用域 / simple-deep）、`references/hard-rules.md`（审计只读铁律） | — |
 | `nc-校阅` | `references/hard-rules.md`（规则 12 只读铁律 + 动向逻辑冲突） | — |
 | `nc-节奏` | `references/hard-rules.md`（规则 12 只读铁律） | — |
 | `nc-守卫` | `references/hard-rules.md`（规则 17 合规 fail-closed） | — |
@@ -300,8 +303,9 @@ skill 读写均以**使用方工程根**为基准，走相对路径。骨架由 
 `references/loop.md` 的长短篇分级矩阵。
 
 - **场景 A · 长篇深度打磨（long）**：全技能开启，含 nc-伏笔/势力/暗线/量化/姿态/守卫/动向/研判/编排。
-  `nc-初始化(long) → nc-素材 → [nc-清洗] → nc-检索 → 建卡 → nc-词频(写稿) →
-  nc-成稿 → nc-校阅+nc-节奏(审稿) → 修稿 → nc-定稿 → nc-导出 → nc-复盘(反哺) → 回到构思`
+  `nc-初始化(long) → nc-素材 → [nc-清洗 → (可选) nc-清洗-核验] → nc-检索 → 建卡 →
+  nc-词频(写稿) → nc-成稿 → nc-校阅+nc-节奏(审稿) → 修稿 → nc-定稿 → nc-导出 →
+  nc-复盘(反哺) → 回到构思`
 - **场景 B · 中篇标准流程（mid）**：关闭 nc-势力/暗线/量化/姿态（按需手动开启）。
 - **场景 C · 短篇极简流程（short）**：仅 nc-初始化/素材/角色/道具/场景/桥段/词频/成稿，
   跳过审稿/定稿，nc-复盘可选。
@@ -341,9 +345,9 @@ Novel-Cards 仅提供轻量化单点内容摘录辅助。工具会主动遵从�
 
 ## 9. 参考文件
 
-- `references/oo-model.md` — 面向对象透镜：NcObject 基类（五字段 + render/validate/snapshot/patch 四方法）、8 子类属性/方法契约、StoryWorld 容器（5 属性 / 8 方法）、33 技能 → 方法全量映射、草稿命名 → 既有 schema 对齐表。
+- `references/oo-model.md` — 面向对象透镜：NcObject 基类（五字段 + render/validate/snapshot/patch 四方法）、8 子类属性/方法契约、StoryWorld 容器（5 属性 / 8 方法）、34 技能 → 方法全量映射、草稿命名 → 既有 schema 对齐表。
 - `references/event-inference.md` — 事件驱动连锁推演：dispatch_event → enter→perceive→act→fire 链 → ChangePlan → 作者审核 → patch → render；冲突三选一；「文字即视图」render 阶段；short/mid/long 模式门控。
-- `references/skill-catalog.md` — 33 技能六组分类、双语别名映射、auto_invokable 标记、入参/产物。
+- `references/skill-catalog.md` — 34 技能六组分类、双语别名映射、auto_invokable 标记、入参/产物。
 - `references/card-schema.md` — 全类型 frontmatter 字段定义与最小示例（含 character_tendency/tend-）。
 - `references/data-layering.md` — 四层铁律、card-graph.json 图森林 schema、registry/index 清单。
 - `references/compliance.md` — robots.txt 校验链路、四套中英文案、版权提醒、工具定位声明。

@@ -34,7 +34,9 @@
 3. 桥段有三种状态 `official` / `candidate` / `archive`；备选方案不会自动替换主线剧情。
 4. 所有改动一旦定稿，自动快照存入 `history/`，变更写入 `CHANGELOG.md`，断点更新
    `latest.md`。
-5. 审计类技能（nc-校阅 / nc-节奏 / nc-守卫）只出意见，绝不自动改稿。
+ 5. 审计类技能（nc-校阅 / nc-节奏 / nc-守卫 / nc-清洗-核验）只出意见，绝不自动改稿；
+    `nc-清洗-核验` 是清洗后置物料完整性审计（subagent 4 角色交叉复核分片 / 元数据 /
+    目录路由 / 内容边界），只产出 audit-report.md 与修复建议，FAIL 时阻断 index.yaml 登记。
 6. 双模式剖面开关：simple 只拦 L1 硬错，deep 全链路严格校验；单卡 `profile_override`
    可局部覆写全局值，不污染其他卡片上下文。
 
@@ -145,6 +147,6 @@
 {{ENABLED_SKILLS}}
 
 > **流程向导模式**：Agent 按当前流水线阶段只推荐「下一步最相关的 1–3 个技能」，
-> 不一次性倾倒全部 33 个技能；作者可在本文件声明「本项目常用技能集」做进一步收敛。
-> 完整 33 技能清单、双语别名与 auto_invokable 列见 `skill-reference.md`；
+> 不一次性倾倒全部 34 个技能；作者可在本文件声明「本项目常用技能集」做进一步收敛。
+> 完整 34 技能清单、双语别名与 auto_invokable 列见 `skill-reference.md`；
 > 新手主线见 `quickstart.md`；长短篇分级矩阵见 skill 仓库 `references/loop.md`。
